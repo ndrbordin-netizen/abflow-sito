@@ -4,11 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Informativa privacy e cookie | AB Flow</title>
-<meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<style id="gate-style">body > *:not(#gate){display:none!important}</style>
+<meta name="robots" content="noindex, nofollow">
 </head>
 <body>
+<div id="gate" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1B2A41;font-family:Inter,system-ui,sans-serif;padding:24px">
+<form id="gate-form" style="background:#FFFFFF;border-radius:16px;padding:36px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:16px">
+<img src="assets/logo-abflow-colori.svg" alt="AB Flow" style="height:36px;width:auto;align-self:flex-start">
+<p style="margin:0;font-size:16px;line-height:1.5;color:#3D4C5F">Sito in costruzione. Inserisci la password per vedere l'anteprima.</p>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#1B2A41">Password<input id="gate-pw" type="password" autocomplete="current-password" required style="font:inherit;font-weight:400;padding:12px 14px;border:1px solid #B8C4D2;border-radius:8px"></label>
+<p id="gate-err" role="alert" style="margin:0;font-size:14px;color:#B42318;display:none">Password non corretta.</p>
+<button type="submit" style="font:inherit;font-weight:600;font-size:16px;background:#C2571A;color:#FFFFFF;border:0;border-radius:8px;padding:14px 20px;cursor:pointer">Entra</button>
+</form>
+</div>
+<script>
+(function(){
+  var H="3fb809dee1b758e30dffdd81493c4686c43d83498d7b8afe22320845f533abb2", K="abflow_anteprima";
+  function open(){var s=document.getElementById("gate-style");if(s)s.remove();var g=document.getElementById("gate");if(g)g.remove();}
+  try{if(localStorage.getItem(K)===H){open();return;}}catch(e){}
+  document.getElementById("gate-form").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var pw=document.getElementById("gate-pw").value;
+    crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw)).then(function(buf){
+      var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return("0"+b.toString(16)).slice(-2)}).join("");
+      if(hex===H){try{localStorage.setItem(K,H)}catch(e){}open();}
+      else{document.getElementById("gate-err").style.display="block";}
+    });
+  });
+})();
+</script>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2A41">
 <header style="border-bottom: 1px solid #E3E8EE">
 <div style="max-width: 820px; margin: 0 auto; padding: 18px 24px">
