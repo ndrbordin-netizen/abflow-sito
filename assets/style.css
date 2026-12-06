@@ -1,0 +1,16 @@
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+img{max-width:100%}
+a{color:#1B2A41}a:hover{color:#C2571A}
+section[id]{scroll-margin-top:16px}
+@media (max-width:640px){
+ h1{font-size:40px!important}
+ h2{font-size:30px!important}
+ section > div{padding-top:64px!important;padding-bottom:64px!important}
+}
