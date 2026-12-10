@@ -115,6 +115,7 @@
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #4A5A6E">03 · Intelligenza artificiale</p>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.2">L'intelligenza artificiale al lavoro in azienda</h3>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D4C5F">Vi aiutiamo a scegliere gli strumenti di intelligenza artificiale più adatti, a collegarli ai vostri processi e documenti e a formare il personale, per usarli davvero ogni giorno.</p>
+<a href="#mappatura" style="margin-top: auto; color: #A54912; font-weight: 600; font-size: 16px; text-decoration: none">Scoprite da dove partire <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </div>
@@ -142,6 +143,119 @@
   new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}
   });},{threshold:0.5}).observe(v);
+})();
+</script>
+</section>
+
+<section id="mappatura" style="background: #1B2A41; color: #FFFFFF">
+<div style="max-width: 1160px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F29B62">Da dove partire con l'intelligenza artificiale</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; letter-spacing: -0.01em">Prima mappate i processi, poi automatizzate quello che conviene</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #DCE3EB">L'intelligenza artificiale rende di più dove il lavoro è ripetitivo e costa ore ogni mese. Per trovarlo usiamo un metodo semplice: elencare le attività, stimarne il tempo e partire da una sola, la prima grande vittoria.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<li style="border-top: 3px solid #F29B62; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">1. Elencate i processi</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #DCE3EB">Rapportini, preventivi, fatture, email, scadenze: tutto quello che si ripete ogni settimana.</p>
+</li>
+<li style="border-top: 3px solid #F29B62; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">2. Stimate il tempo</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #DCE3EB">Quante volte a settimana, quanti minuti, quante persone: si ottengono le ore al mese.</p>
+</li>
+<li style="border-top: 3px solid #F29B62; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">3. Valutate cosa automatizzare</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #DCE3EB">Ripetitivo o ogni volta diverso? L'AI può farlo tutto, in parte o per niente?</p>
+</li>
+<li style="border-top: 3px solid #F29B62; padding-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">4. Partite da uno solo</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #DCE3EB">Il processo con il punteggio più alto: misurate il tempo risparmiato per 2–3 settimane, poi passate al successivo.</p>
+</li>
+</ol>
+
+<div class="mp-card">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.2">Provate subito: l'autovalutazione</h3>
+<p style="margin: 0; font-size: 15px; color: #4A5A6E">Esempio di un'azienda di servizi. Cambiate i numeri o scrivete i vostri processi: i calcoli si aggiornano da soli.</p>
+</div>
+<div class="mp-head" aria-hidden="true">
+<span>Processo</span><span>Volte a settimana</span><span>Minuti per volta</span><span>Persone</span><span>Ripetitivo?</span><span>Automatizzabile con AI?</span><span>Ore al mese</span><span>Priorità</span><span></span>
+</div>
+<div id="mp-righe"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" id="mp-aggiungi" class="mp-btn">+ Aggiungi un processo</button>
+<button type="button" id="mp-ripristina" class="mp-btn mp-btn-link">Ripristina l'esempio</button>
+</div>
+<div class="mp-sintesi" aria-live="polite">
+<div><p class="mp-num" id="mp-ore">0</p><p class="mp-lab">ore al mese nei processi mappati</p></div>
+<div><p class="mp-num" id="mp-auto">0</p><p class="mp-lab">ore al mese che l'AI può alleggerire (stima)</p></div>
+<div class="mp-vittoria"><p class="mp-lab" style="color: #A54912; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px">La vostra prima grande vittoria</p><p id="mp-primo" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3">—</p></div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #4A5A6E">Come si calcola: ore al mese = volte a settimana × minuti × persone × 4,33 ÷ 60. Il punteggio pesa le ore per quanto il processo è automatizzabile (tutto 1, in parte 0,6, no 0) e ripetitivo (sì 1, no 0,5): da 8 in su la priorità è alta, da 3 media. Regola d'oro: si automatizza il lavoro ripetitivo, non quello umano e relazionale come sopralluoghi, trattative e gestione delle squadre.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a href="assets/download/mappatura-processi-modello.xlsx" download style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #C2571A; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Scaricate il modello gratuito <span aria-hidden="true">↓</span></a>
+<a href="#contatti" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 2px solid #FFFFFF; color: #FFFFFF; font-weight: 600; font-size: 16px; text-decoration: none">Mappiamo insieme i vostri processi <span aria-hidden="true">→</span></a>
+<p style="margin: 0; flex-basis: 100%; font-size: 14px; color: #B8C4D2">Il modello è un foglio di calcolo con formule già pronte, classifica automatica dei processi e prompt d'esempio per l'assistente AI.</p>
+</div>
+</div>
+<script>
+(function(){
+  var ESEMPI=[
+    ["Rapportini giornalieri delle squadre",5,20,2,"Sì","Sì"],
+    ["Smistamento email e prime risposte",10,20,1,"Sì","Parziale"],
+    ["Preventivi da listino",3,45,1,"Sì","Parziale"],
+    ["Pianificazione di squadre e mezzi",1,60,2,"Sì","Parziale"],
+    ["Ricerca documenti tra cartelle e mail",5,10,1,"Sì","Sì"],
+    ["Registrazione fatture fornitori",3,15,1,"Sì","Sì"],
+    ["Documenti in scadenza per i clienti",0.5,40,1,"Sì","Parziale"],
+    ["Sopralluoghi per i preventivi",1,90,1,"No","No"]
+  ];
+  var PA={"Sì":1,"Parziale":0.6,"No":0}, PR={"Sì":1,"No":0.5};
+  var box=document.getElementById("mp-righe"); if(!box)return;
+  function fmt(n){return n.toLocaleString("it-IT",{maximumFractionDigits:1,minimumFractionDigits:n>0&&n<10?1:0});}
+  function num(el){var v=parseFloat(String(el.value).replace(",","."));return isFinite(v)&&v>0?v:0;}
+  function sel(name,opts,val,lab){return '<label class="mp-c"><span class="mp-l">'+lab+'</span><select data-k="'+name+'">'+opts.map(function(o){return '<option'+(o===val?' selected':'')+'>'+o+'</option>';}).join("")+'</select></label>';}
+  function riga(d){
+    var r=document.createElement("div"); r.className="mp-riga";
+    r.innerHTML='<label class="mp-c mp-nome"><span class="mp-l">Processo</span><input type="text" data-k="nome" placeholder="Es. inserimento ordini" maxlength="80"></label>'+
+      '<label class="mp-c"><span class="mp-l">Volte a sett.</span><input type="number" inputmode="decimal" min="0" step="0.25" data-k="f"></label>'+
+      '<label class="mp-c"><span class="mp-l">Minuti</span><input type="number" inputmode="numeric" min="0" step="5" data-k="m"></label>'+
+      '<label class="mp-c"><span class="mp-l">Persone</span><input type="number" inputmode="numeric" min="0" step="1" data-k="p"></label>'+
+      sel("rip",["Sì","No"],d[4],"Ripetitivo?")+sel("aut",["Sì","Parziale","No"],d[5],"Automatizzabile?")+
+      '<p class="mp-c mp-out"><span class="mp-l">Ore al mese</span><strong data-o="ore">0</strong></p>'+
+      '<p class="mp-c mp-out"><span class="mp-l">Priorità</span><span class="mp-pri" data-o="pri">—</span></p>'+
+      '<button type="button" class="mp-del" aria-label="Togli questo processo">×</button>';
+    var q=function(k){return r.querySelector('[data-k="'+k+'"]');};
+    q("nome").value=d[0]; q("f").value=d[1]; q("m").value=d[2]; q("p").value=d[3];
+    r.querySelector(".mp-del").addEventListener("click",function(){r.remove();calcola();});
+    box.appendChild(r);
+  }
+  function calcola(){
+    var tot=0, auto=0, best=null;
+    box.querySelectorAll(".mp-riga").forEach(function(r){
+      var q=function(k){return r.querySelector('[data-k="'+k+'"]');};
+      var ore=num(q("f"))*num(q("m"))*num(q("p"))*4.33/60;
+      var pt=Math.round(ore*PA[q("aut").value]*PR[q("rip").value]*10)/10;
+      var pri=pt>=8?"Alta":pt>=3?"Media":"Bassa";
+      r.querySelector('[data-o="ore"]').textContent=fmt(ore);
+      var b=r.querySelector('[data-o="pri"]'); b.textContent=ore>0?pri:"—"; b.setAttribute("data-p",ore>0?pri:"");
+      r.classList.remove("mp-top");
+      tot+=ore; auto+=pt;
+      var nome=q("nome").value.trim();
+      if(nome&&pt>0&&(!best||pt>best.pt))best={pt:pt,nome:nome,r:r};
+    });
+    if(best)best.r.classList.add("mp-top");
+    document.getElementById("mp-ore").textContent=fmt(tot);
+    document.getElementById("mp-auto").textContent=fmt(auto);
+    document.getElementById("mp-primo").textContent=best?best.nome+" ("+fmt(best.pt)+" punti)":"Aggiungete un processo ripetitivo";
+  }
+  function carica(){box.innerHTML="";ESEMPI.forEach(riga);calcola();}
+  box.addEventListener("input",calcola); box.addEventListener("change",calcola);
+  document.getElementById("mp-aggiungi").addEventListener("click",function(){riga(["",1,15,1,"Sì","Sì"]);calcola();var i=box.lastElementChild.querySelector("input");if(i)i.focus();});
+  document.getElementById("mp-ripristina").addEventListener("click",carica);
+  carica();
 })();
 </script>
 </section>
